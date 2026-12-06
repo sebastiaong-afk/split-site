@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -29,3 +30,9 @@ jobs:
           publish_branch: gh-pages
           enable_jekyll: false
           cname: split.seabrasil.com.br
+      - name: Ativar GitHub Pages a partir do gh-pages (se ainda não estiver ativo)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages" -f "source[branch]=gh-pages" -f "source[path]=/" || echo "Pages já ativo ou sem permissão"
