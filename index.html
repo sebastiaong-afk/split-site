@@ -34,6 +34,8 @@
       <a href="#a-dor">A dor</a>
       <a href="#solucao">Como resolve</a>
       <a href="#uso">Como se usa</a>
+      <a href="#raio-x">Raio-X</a>
+      <a href="#piloto">Piloto</a>
       <a href="#seguranca">Segurança</a>
       <a href="#preco">Preço</a>
       <a href="#duvidas">Dúvidas</a>
@@ -115,7 +117,7 @@
     </div>
     <div class="grid g3">
       <div class="card reveal"><div class="ico">1</div><h3>Cadastro e contratos</h3><p>Clientes, processos e contratos, com as cláusulas de honorários versionadas. A IA sugere as cláusulas a partir do PDF e o jurídico confirma.</p></div>
-      <div class="card reveal"><div class="ico">2</div><h3>Leitura do alvará, RPV ou precatório</h3><p>A IA lê o documento e mostra o trecho e a página de onde tirou cada dado. O que ficar abaixo de 95% de confiança vai para uma fila de revisão humana.</p></div>
+      <div class="card reveal"><div class="ico">2</div><h3>Leitura do alvará, RPV ou precatório</h3><p>A IA lê o documento e mostra o trecho e a página de onde tirou cada dado. O que ficar abaixo de 95% de confiança na leitura do documento vai para uma fila de revisão humana.</p></div>
       <div class="card reveal"><div class="ico">3</div><h3>Conferência com o extrato</h3><p>O crédito do banco é conciliado com o que consta nos autos. Se o valor não bate, aparece como divergência e bloqueia o cálculo.</p></div>
       <div class="card reveal"><div class="ico">4</div><h3>Cálculo pelo contrato</h3><p>Honorários, sucumbência, despesas e repasse seguem as cláusulas do contrato. Contrato sem cláusula de retenção bloqueia o cálculo, em vez de repassar tudo por suposição.</p></div>
       <div class="card reveal"><div class="ico">5</div><h3>Proposta e aprovação</h3><p>A equipe aprova, edita ou rejeita a proposta. Quem edita não aprova. Se algum dado mudar depois, a proposta antiga é substituída.</p></div>
@@ -153,6 +155,43 @@
   </div>
 </section>
 
+
+<section id="raio-x" class="alt" aria-labelledby="t-raio">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Raio-X</span>
+      <h2 id="t-raio">Simule um mês do seu escritório, no seu próprio computador.</h2>
+      <p class="lead">O Raio-X é a porta de entrada mais simples: o escritório simula um caso ou sobe a planilha de um mês e vê o repasse e os alertas. O cálculo roda no próprio navegador, e nenhum dado sai do computador do escritório.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card reveal">
+        <h3>O que ele mostra</h3>
+        <p>A simulação responde às três perguntas da dor: quantos dias entre o crédito e o repasse, quantas horas o financeiro gasta em cada prestação de contas, e quantos créditos ficam sem identificação no fim do mês.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Em que pé está</h3>
+        <p>O Raio-X está sendo preparado para este site. Enquanto isso, na conversa do piloto nós rodamos a simulação junto com o escritório, com os números que vocês trouxerem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="piloto" aria-labelledby="t-piloto">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Piloto Fundador</span>
+      <h2 id="t-piloto">Um mês dos seus alvarás, medido antes e depois.</h2>
+      <p class="lead">No Piloto Fundador, o escritório traz os alvarás de um mês. O Raio-X roda junto com vocês, e as três perguntas da dor são medidas antes e depois.</p>
+    </div>
+    <div class="steps steps-3">
+      <div class="step reveal"><b class="n">1</b><h3>Vocês trazem um mês</h3><p>Alvarás, RPVs ou precatórios reais do escritório, e o fluxo de como o financeiro trabalha hoje.</p></div>
+      <div class="step reveal"><b class="n">2</b><h3>Medimos juntos</h3><p>Os três números da dor, antes e depois, com os próprios dados do escritório.</p></div>
+      <div class="step reveal"><b class="n">3</b><h3>O preço já vem escrito</h3><p>O termo do piloto traz a tabela de assinatura que vale depois: a mesma desta página. As condições do piloto em si (se é pago, simbólico ou abatível) são combinadas na conversa.</p></div>
+    </div>
+    <p class="note reveal" style="margin-top:22px">O Split Jurídico está em desenvolvimento. O piloto é a forma de provar o produto com números reais, sem promessa antecipada.</p>
+  </div>
+</section>
+
 <section id="seguranca" class="dark" aria-labelledby="t-seg">
   <div class="wrap">
     <div class="reveal">
@@ -176,7 +215,7 @@
       <div class="card reveal" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:none">
         <h3>Regras que travam o erro</h3>
         <ul class="list">
-          <li>Leitura com menos de 95% de confiança vai para revisão humana.</li>
+          <li>Leitura do documento com menos de 95% de confiança vai para revisão humana.</li>
           <li>Crédito menor do que o lido nos autos nunca é “correção”: é divergência e bloqueia.</li>
           <li>Contrato sem cláusula de retenção bloqueia o cálculo.</li>
           <li>A prestação de contas só sai com todos os repasses confirmados.</li>
@@ -192,7 +231,7 @@
     <div class="center reveal">
       <span class="eyebrow">Preço</span>
       <h2 id="t-preco">Um valor único, sem cobrança por porcentagem.</h2>
-      <p class="lead">Você paga pelo número de usuários. Usuário é cada pessoa com login ativo no mês, como o sócio que aprova, o financeiro e a controladoria.</p>
+      <p class="lead">O escritório vê uma só marca, o Split Jurídico, e paga um valor único. Você paga pelo número de usuários. Usuário é cada pessoa com login ativo no mês, como o sócio que aprova, o financeiro e a controladoria.</p>
     </div>
     <div class="price-wrap">
       <div class="price reveal">
@@ -232,9 +271,11 @@
     <div class="faq">
       <details><summary>O Split mexe no dinheiro do escritório?</summary><p>Não. O Split calcula, propõe e registra. O repasse é feito por vocês no banco, e o comprovante é anexado ao sistema.</p></details>
       <details><summary>A IA decide o valor do repasse?</summary><p>Não. A IA lê documentos e sugere. O cálculo segue as cláusulas do contrato, e uma pessoa aprova cada proposta.</p></details>
-      <details><summary>O Split já está funcionando?</summary><p>Está em desenvolvimento, com protótipo de dados fictícios. Estamos conversando com escritórios para o primeiro piloto.</p></details>
+      <details><summary>O Split já está funcionando?</summary><p>Está em desenvolvimento, com protótipo de dados fictícios. Estamos conversando com escritórios para o Piloto Fundador.</p></details>
       <details><summary>Para quais áreas ele serve?</summary><p>O piloto começa por cível e trabalhista. Outras áreas entram conforme o piloto mostrar o que funciona.</p></details>
       <details><summary>Preciso trocar o meu sistema jurídico?</summary><p>Não. O Split trabalha ao lado do sistema que o escritório já usa.</p></details>
+      <details><summary>Vocês vão me procurar pelo WhatsApp?</summary><p>Não, a menos que o escritório autorize. O WhatsApp só entra depois de uma autorização registrada, com modelos aprovados e uma pessoa enviando. O e-mail é o canal padrão. Escritório encontrado só pelas publicações oficiais não recebe WhatsApp como primeiro contato.</p></details>
+      <details><summary>O que é o Raio-X?</summary><p>É uma simulação: o escritório leva um caso ou a planilha de um mês e vê o repasse e os alertas. O cálculo roda no próprio navegador, e nenhum dado sai do computador do escritório. Está sendo preparado para este site; no piloto, rodamos juntos.</p></details>
       <details><summary>O Split dá parecer jurídico?</summary><p>Não. O Split não presta serviços advocatícios. Ele organiza o cálculo e a prestação de contas do escritório, que continua responsável pelas decisões.</p></details>
     </div>
   </div>
@@ -243,7 +284,7 @@
 <section id="contato" class="cta" aria-labelledby="t-cta">
   <div class="wrap">
     <h2 id="t-cta">Vamos conversar sobre o piloto?</h2>
-    <p>Se o seu escritório recebe alvará, RPV ou precatório com frequência, fale com Sebastião Nogueira. Mostramos o protótipo, ouvimos o seu fluxo e combinamos os próximos passos.</p>
+    <p>Se o seu escritório recebe alvará, RPV ou precatório com frequência, fale com Sebastião Nogueira. Mostramos o protótipo, ouvimos o seu fluxo e conversamos sobre o Piloto Fundador.</p>
     <div class="ctas" style="justify-content:center">
       <a class="btn btn-primary" href="mailto:sebastiaong@hotmail.com?subject=Split%20Jur%C3%ADdico%20%E2%80%94%20quero%20conversar&amp;body=Ol%C3%A1%2C%20tenho%20interesse%20no%20Split%20Jur%C3%ADdico.%0A%0ANome%3A%0AEscrit%C3%B3rio%3A%0ATelefone%3A">Escrever para Sebastião</a>
       <a class="btn btn-ghost" href="https://direito-facil-legal-guide.lovable.app/" target="_blank" rel="noopener">Ver o protótipo ↗</a>
