@@ -1,0 +1,31 @@
+name: Publicar site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar site
+        run: |
+          mkdir -p public/assets
+          cp index.html styles.css main.js favicon.svg CNAME public/
+          touch public/.nojekyll
+      - name: Gerar imagem de compartilhamento
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y fonts-dejavu-core >/dev/null 2>&1 || true
+          python3 -m pip install --quiet pillow
+          python3 tools/og.py split public
+      - name: Publicar no branch gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: gh-pages
+          enable_jekyll: false
+          cname: split.seabrasil.com.br
