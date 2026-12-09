@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Jurídico — do alvará ao repasse ao cliente, sem planilha</title>
+<meta name="description" content="O Split Jurídico lê o alvará, a RPV ou o precatório, confere com o extrato, calcula honorários e repasse pelo contrato e prepara a prestação de contas. A IA propõe; a sua equipe aprova.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B3D37">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Split Jurídico — do alvará ao repasse ao cliente, sem planilha">
+<meta property="og:description" content="Honorários, repasse ao cliente e prestação de contas a partir de alvarás, RPVs e precatórios. A IA propõe; a sua equipe aprova.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  try {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js");
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  --green:#0B3D37; --green-2:#072A26; --green-3:#13584F;
+  --mint:#19B58A; --mint-2:#5FE0BC; --gold:#C8A24A;
+  --ink:#10201E; --muted:#51645F; --line:#E2EBE8; --bg:#F6F9F8; --card:#fff;
+  --ok:#0A6B4F;
+  --radius:16px;
+  --max:1120px;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:transparent;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;height:auto}
+a{color:var(--green-3)}
+h1,h2,h3{font-family:var(--serif);line-height:1.18;margin:0 0 .5em;color:var(--green);letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem)}
+h3{font-size:1.16rem}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:8px;background:#fff;color:var(--green);padding:8px 14px;border-radius:8px;z-index:100;transform:translateY(-140%)}
+.skip:focus{transform:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--green)}
+.site-header,.site-header :focus-visible,main :focus-visible,footer :focus-visible{border-radius:6px}
+section{padding:80px 0;scroll-margin-top:84px}
+.eyebrow{display:inline-block;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green-3);margin-bottom:10px}
+.lead{font-size:1.12rem;color:var(--muted);max-width:68ch}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit;line-height:1.2}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-2)}
+.hero .btn-primary,.cta .btn-primary{background:#fff;color:var(--green)}
+.hero .btn-primary:hover,.cta .btn-primary:hover{background:#E7F6F1}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.site-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:inset 0 -2px 0 var(--gold)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-family:var(--serif);font-weight:700;font-size:1.2rem}
+.brand svg{width:36px;height:36px;flex:none}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:var(--green);text-decoration:none;font-weight:650;font-size:.92rem}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav a[aria-current="true"]:not(.btn){box-shadow:inset 0 -2px 0 var(--ok);color:var(--ok)}
+.nav .btn{padding:10px 14px;font-size:.92rem;color:#fff;text-decoration:none}
+.nav .btn:hover{text-decoration:none}
+.menu-btn{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;padding:0;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--green);border-radius:2px}
+.depth{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+main,footer{position:relative;z-index:1}
+.depth-papel{position:absolute;left:-6%;top:-12%;width:min(620px,68vw);height:140%;object-fit:cover;opacity:.5;mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 82%);mask-image:linear-gradient(90deg,#000 0%,transparent 82%)}
+.hero{position:relative;overflow:hidden;color:#fff;padding:76px 0 88px;background:
+  radial-gradient(880px 460px at 92% 0%,rgba(25,181,138,.2),transparent 58%),
+  linear-gradient(180deg,var(--green-2),var(--green))}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;position:relative;z-index:1}
+.scene-layer{position:absolute;pointer-events:none;z-index:0}
+.scene-luz{width:min(720px,88vw);right:-6%;top:-16%;opacity:.8;mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(closest-side,#000 18%,transparent 74%);mask-image:radial-gradient(closest-side,#000 18%,transparent 74%)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(7,42,38,.45);border:1px solid rgba(95,224,188,.45);color:#CFF7EA;font-size:.85rem;font-weight:650}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--mint-2);display:inline-block}
+.hero h1{font-size:clamp(2.05rem,4.3vw,3.15rem);color:#fff;margin:16px 0}
+.hero h1 em{font-style:normal;color:var(--mint-2)}
+.hero .sub{font-size:1.12rem;color:#CFE3DE;max-width:62ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.ticks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;color:#CFE3DE;font-size:.98rem}
+.ticks li{padding-left:1.4em;position:relative}
+.ticks li::before{content:"✓";position:absolute;left:0;color:var(--mint-2);font-weight:800}
+.stmt{background:#fff;color:var(--ink);border-radius:20px;padding:22px 22px 18px;box-shadow:0 22px 50px rgba(0,0,0,.28);margin:0}
+.tag{display:inline-block;background:var(--gold);color:#2b2208;font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:999px;margin:0 0 12px}
+.stmt-title{font-family:var(--sans);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:700}
+.who{font-weight:700;color:var(--green);margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.96rem}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.total{border-top:2px solid var(--green);font-weight:700}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.pill.ok{background:#DDF5EC;color:#0A6B4F}
+.pill.wait{background:#FFF1D6;color:#8A5200}
+.grid{display:grid;gap:18px;margin-top:32px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 10px 28px rgba(7,42,38,.05)}
+.card p:last-child,.card li:last-child{margin-bottom:0}
+.card h3{margin-top:0}
+.ico{width:42px;height:42px;border-radius:12px;background:#E3F6EF;color:var(--green);display:grid;place-items:center;font-weight:800;margin-bottom:12px;font-family:var(--serif)}
+.q{list-style:none;padding:0;margin:0;counter-reset:q}
+.q li{counter-increment:q;padding:14px 0 14px 48px;position:relative;border-top:1px solid var(--line)}
+.q li::before{content:counter(q);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.mt{margin-top:20px}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.scene{position:relative;overflow:hidden}
+.scene .wrap{position:relative;z-index:1}
+.scene-geo{width:min(1080px,100%);left:0;right:0;margin-inline:auto;top:44%;opacity:.8;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent)}
+.dark{background:linear-gradient(180deg,var(--green),var(--green-2));color:#DCEBE7}
+.dark h2,.dark h3{color:#fff}
+.dark .lead,.dark .card p,.dark .card li{color:#DCEBE7}
+.dark .eyebrow{color:var(--mint-2)}
+.dark .card{background:#123F39;border-color:rgba(255,255,255,.16);box-shadow:none}
+.scene-balanca{width:min(320px,40vw);right:12px;top:230px;opacity:.4;
+  -webkit-mask-image:radial-gradient(circle at 58% 48%,#000 34%,transparent 72%);
+  mask-image:radial-gradient(circle at 58% 48%,#000 34%,transparent 72%)}
+.note{background:#FFF8E6;border:1px solid #E4D3A1;border-radius:14px;padding:16px 18px;color:#5b4a14;font-size:.96rem}
+.note p:last-child{margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px;position:relative}
+.steps-3{grid-template-columns:repeat(3,1fr)}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;margin-bottom:10px;font-family:var(--serif)}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:7px 0 7px 26px;position:relative}
+.list li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.dark .list li::before{color:var(--mint-2)}
+.src{font-size:.9rem;color:var(--muted)}
+.src a{color:var(--green-3)}
+.prose a{text-underline-offset:3px}
+.price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px;align-items:start}
+.price{background:linear-gradient(165deg,var(--green),var(--green-3));color:#fff;border-radius:22px;padding:32px;box-shadow:0 12px 30px rgba(7,42,38,.12)}
+.price .big{font-family:var(--serif);font-size:clamp(2.4rem,4vw,3rem);font-weight:700;line-height:1;color:#fff}
+.price .big small{font-size:1rem;font-family:var(--sans);font-weight:500;color:#BFE3D8}
+.price p,.price .list li{color:#E4F3EE}
+.price .list li::before{color:var(--mint-2)}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:320px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:.97rem}
+th{background:#EEF5F2;color:var(--green);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+tr:last-child td{border-bottom:0}
+.calc{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.calc label{font-weight:700;color:var(--green);display:block;margin-bottom:8px}
+.calc input{width:8.5rem;min-height:44px;padding:10px 12px;border:1px solid #8AA39C;border-radius:10px;font-size:1.05rem;font-family:inherit;color:var(--ink);background:#fff}
+.calc output{display:block;margin-top:12px;font-size:1.15rem;font-weight:700;color:var(--green)}
+.calc small{display:block;color:var(--muted);margin-top:6px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;color:var(--green);min-height:44px;display:flex;align-items:center}
+summary h3{font-family:var(--sans);font-size:1.02rem;margin:0;font-weight:700}
+details p{margin:10px 0 0;color:var(--muted)}
+.faq{max-width:820px;margin:28px auto 0}
+.cta{background:linear-gradient(165deg,var(--green-2),var(--green));color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#CFE3DE;max-width:64ch;margin-left:auto;margin-right:auto}
+.cta .contact-line{font-size:.98rem}
+.cta a:not(.btn){color:#E7F6F1}
+footer{background:#051D1A;color:#C5DDD6;padding:34px 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 22px}
+footer a{color:#E7F6F1}
+footer .legal{flex-basis:100%;font-size:.84rem;color:#C5DDD6}
+footer .tec{font-size:.78rem}
+html.js .reveal{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  .depth-papel,.scene-layer{transform:none !important}
+  .btn{transition:none}
+}
+@media (max-width:1100px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:8px 22px 16px;border-bottom:1px solid var(--line);gap:0;box-shadow:0 16px 30px rgba(7,42,38,.08)}
+  .nav.open{display:flex}
+  .nav a{padding:10px 0;min-height:44px;display:flex;align-items:center}
+  .nav .btn{margin-top:6px;text-align:center}
+}
+@media (max-width:900px){
+  section{padding:60px 0}
+  .hero{padding:56px 0 64px}
+  .hero .wrap,.price-wrap,.g3,.g2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps-3{grid-template-columns:1fr}
+  .scene-geo{top:auto;bottom:12px;width:100%;height:120px;object-fit:cover;opacity:.4}
+  #solucao{padding-bottom:150px}
+  #seguranca{padding-bottom:230px}
+  .scene-balanca{width:200px;opacity:.34;top:auto;bottom:18px;right:50%;margin-right:-100px}
+  .depth-papel{opacity:.32;width:58vw}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .steps,.steps-3{grid-template-columns:1fr}
+  .ctas .btn{width:100%}
+  .row{font-size:.92rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="depth" aria-hidden="true">
+  <img class="depth-papel" data-depth="-0.045" src="img/papel.webp" alt="" width="960" height="540" decoding="async" fetchpriority="low">
+</div>
+<header class="site-header" id="topo">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Split Jurídico — início">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0B3D37"/><path d="M14 32h14c6 0 8-10 14-10h8M28 32c6 0 8 10 14 10h8" fill="none" stroke="#5FE0BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="32" r="4.5" fill="#C8A24A"/></svg>
+      Split Jurídico
+    </a>
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <a href="#a-dor">A dor</a>
+      <a href="#solucao">Como resolve</a>
+      <a href="#uso">Como se usa</a>
+      <a href="#raio-x">Raio-X</a>
+      <a href="#piloto">Piloto</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#preco">Preço</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn btn-primary" href="#contato">Falar com a gente</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<section class="hero scene" aria-labelledby="titulo-hero">
+  <img class="scene-layer scene-luz" data-depth="-0.06" src="img/luz.webp" alt="" width="960" height="540" decoding="async" fetchpriority="low">
+  <div class="wrap">
+    <div>
+      <span class="badge"><i aria-hidden="true"></i>Em desenvolvimento · abrindo conversa para o piloto</span>
+      <h1 id="titulo-hero">Do alvará ao repasse ao cliente, <em>sem planilha.</em></h1>
+      <p class="sub">O Split Jurídico lê o alvará, a RPV ou o precatório, confere com o extrato, calcula honorários e repasse pelo contrato e prepara a prestação de contas. A inteligência artificial propõe. A sua equipe aprova.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#contato">Quero conversar sobre o piloto</a>
+        <a class="btn btn-ghost" href="https://direito-facil-legal-guide.lovable.app/" target="_blank" rel="noopener">Ver o protótipo <span class="sr">(abre em nova janela)</span>↗</a>
+      </div>
+      <ul class="ticks">
+        <li>Cálculo pelo contrato do cliente</li>
+        <li>Toda proposta é aprovada por pessoa</li>
+        <li>O dinheiro não passa pelo Split</li>
+      </ul>
+    </div>
+    <figure class="stmt">
+      <figcaption class="tag">EXEMPLO FICTÍCIO</figcaption>
+      <p class="stmt-title">Demonstrativo de repasse</p>
+      <div class="who">Cliente Exemplo · Alvará de levantamento</div>
+      <div class="row"><span>Crédito conferido com o extrato</span><b>R$ 100.000,00</b></div>
+      <div class="row"><span>Honorário de êxito (cláusula 4ª do contrato fictício)</span><b>R$ 30.000,00</b></div>
+      <div class="row"><span>Despesas reembolsáveis</span><b>R$ 1.500,00</b></div>
+      <div class="row"><span>Repasse ao cliente</span><b>R$ 68.500,00</b></div>
+      <div class="row total"><span>Soma dos destinos</span><b>R$ 100.000,00</b></div>
+      <div class="foot"><span class="pill ok">Fecha com o crédito</span><span class="pill wait">Aguardando aprovação</span></div>
+    </figure>
+  </div>
+</section>
+
+<section id="a-dor" aria-labelledby="t-dor">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">A dor</span>
+      <h2 id="t-dor">O juiz mandou pagar. E agora começa o trabalho do financeiro.</h2>
+      <p class="lead">Quando o alvará, a RPV ou o precatório é pago, o dinheiro cai na conta do escritório. A partir daí é preciso separar a sucumbência, o honorário de êxito e as despesas, repassar o resto ao cliente e prestar contas.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card reveal prose">
+        <h3>Prestar contas é dever do advogado</h3>
+        <p>O Estatuto da Advocacia trata como infração disciplinar “recusar-se, injustificadamente, a prestar contas ao cliente de quantias recebidas dele ou de terceiros por conta dele” (Lei 8.906/1994, art. 34, XXI). Fazer isso com rapidez e clareza protege o cliente e o escritório.</p>
+        <p class="src">Fonte: <a href="https://www.planalto.gov.br/ccivil_03/leis/l8906.htm" target="_blank" rel="noopener">Lei 8.906/1994 <span class="sr">(abre em nova janela)</span></a>.</p>
+      </div>
+      <div class="card reveal prose">
+        <h3>O volume é grande e se repete todo mês</h3>
+        <p>Só as RPVs federais autuadas em novembro de 2025 foram <strong>187.472 processos</strong> e <strong>R$ 2,82 bilhões</strong>. Cada pagamento desses vira um repasse e uma prestação de contas em algum escritório.</p>
+        <p class="src">Fonte: <a href="https://www.cjf.jus.br/cjf/noticias/2025/dezembro/cjf-libera-o-pagamento-de-rpvs-a-mais-de-236-mil-beneficiarias-os" target="_blank" rel="noopener">Conselho da Justiça Federal, RPVs de novembro de 2025 <span class="sr">(abre em nova janela)</span></a>.</p>
+      </div>
+    </div>
+    <div class="card reveal mt">
+      <h3>Três perguntas para o seu escritório</h3>
+      <ol class="q">
+        <li>Quantos dias passam entre o crédito na conta e o repasse ao cliente?</li>
+        <li>Quantas horas o financeiro gasta em cada prestação de contas?</li>
+        <li>Quantos créditos ficam sem identificação no fim do mês?</li>
+      </ol>
+      <p class="mt">Se as respostas incomodam, o Split foi feito para isso.</p>
+    </div>
+  </div>
+</section>
+
+<section id="solucao" class="alt scene" aria-labelledby="t-sol">
+  <img class="scene-layer scene-geo" data-depth="0.08" src="img/geometria.webp" alt="" width="1100" height="619" loading="lazy" decoding="async">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Como o Split resolve</span>
+      <h2 id="t-sol">Do documento ao repasse, num caminho só.</h2>
+      <p class="lead">Cada etapa tem um responsável e um registro. O Split prepara; a equipe do escritório confere e decide.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal"><div class="ico">1</div><h3>Cadastro e contratos</h3><p>Clientes, processos e contratos, com as cláusulas de honorários versionadas. A IA sugere as cláusulas a partir do PDF e o jurídico confirma.</p></div>
+      <div class="card reveal"><div class="ico">2</div><h3>Leitura do alvará, RPV ou precatório</h3><p>A IA lê o documento e mostra o trecho e a página de onde tirou cada dado. O que ficar abaixo de 95% de confiança na leitura do documento vai para uma fila de revisão humana.</p></div>
+      <div class="card reveal"><div class="ico">3</div><h3>Conferência com o extrato</h3><p>O crédito do banco é conciliado com o que consta nos autos. Se o valor não bate, aparece como divergência e bloqueia o cálculo.</p></div>
+      <div class="card reveal"><div class="ico">4</div><h3>Cálculo pelo contrato</h3><p>Honorários, sucumbência, despesas e repasse seguem as cláusulas do contrato. Contrato sem cláusula de retenção bloqueia o cálculo, em vez de repassar tudo por suposição.</p></div>
+      <div class="card reveal"><div class="ico">5</div><h3>Proposta e aprovação</h3><p>A equipe aprova, edita ou rejeita a proposta. Quem edita não aprova. Se algum dado mudar depois, a proposta antiga é substituída.</p></div>
+      <div class="card reveal"><div class="ico">6</div><h3>Prestação de contas</h3><p>Demonstrativo e recibo com todos os destinos e a soma fechando no crédito. O repasse é feito por vocês no banco, com comprovante, e o cliente dá o aceite.</p></div>
+    </div>
+    <div class="card reveal mt">
+      <h3>Alertas para não deixar nada escapar</h3>
+      <ul class="list">
+        <li>Alvará sem crédito correspondente no extrato.</li>
+        <li>Crédito na conta sem identificação.</li>
+        <li>Repasse atrasado.</li>
+        <li>Lembrete para pedir o destaque de honorários.</li>
+      </ul>
+    </div>
+    <div class="note reveal mt">
+      <p><strong>Estado do produto:</strong> o Split Jurídico está em desenvolvimento. Esta página descreve o escopo planejado para o primeiro piloto, que começa por áreas cível e trabalhista. Na conversa, mostramos o que já está funcionando. O protótipo usa dados fictícios.</p>
+    </div>
+  </div>
+</section>
+
+<section id="uso" aria-labelledby="t-uso">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Como se usa</span>
+      <h2 id="t-uso">No dia a dia, quatro passos.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><b class="n">1</b><h3>Suba o documento</h3><p>Envie o alvará, o ofício, a RPV ou o precatório, e o extrato do banco (OFX ou CSV).</p></div>
+      <div class="step reveal"><b class="n">2</b><h3>Confira o que a IA leu</h3><p>Veja cada dado com o trecho de origem. O que for duvidoso cai na fila de revisão.</p></div>
+      <div class="step reveal"><b class="n">3</b><h3>Aprove a proposta</h3><p>O Split mostra o cálculo pelo contrato. Aprove, edite ou rejeite, com registro de quem fez o quê.</p></div>
+      <div class="step reveal"><b class="n">4</b><h3>Repasse e preste contas</h3><p>Faça o repasse no banco, anexe o comprovante e envie o demonstrativo ao cliente.</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="card reveal"><h3>Cada pessoa no seu papel</h3><p>O Split tem quatro papéis: administrador, financeiro, jurídico e auditor. Há uma central para o escritório, com plano, licenças e limite de uso de IA, e uma fila de aprovações para o que espera decisão.</p></div>
+      <div class="card reveal"><h3>Trabalha ao lado do que o escritório já usa</h3><p>Não é preciso trocar o sistema jurídico do escritório. O Split cuida do dinheiro que entra da Justiça e do que sai para o cliente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="raio-x" class="alt" aria-labelledby="t-raio">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Raio-X</span>
+      <h2 id="t-raio">Simule um mês do seu escritório, no seu próprio computador.</h2>
+      <p class="lead">O Raio-X é a porta de entrada mais simples: o escritório simula um caso ou sobe a planilha de um mês e vê o repasse e os alertas. O cálculo roda no próprio navegador, e nenhum dado sai do computador do escritório.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card reveal">
+        <h3>O que ele mostra</h3>
+        <p>A simulação responde às três perguntas da dor: quantos dias entre o crédito e o repasse, quantas horas o financeiro gasta em cada prestação de contas, e quantos créditos ficam sem identificação no fim do mês.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Em que pé está</h3>
+        <p>O Raio-X está sendo preparado para este site. Enquanto isso, na conversa do piloto nós rodamos a simulação junto com o escritório, com os números que vocês trouxerem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="piloto" aria-labelledby="t-piloto">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Piloto Fundador</span>
+      <h2 id="t-piloto">Um mês dos seus alvarás, medido antes e depois.</h2>
+      <p class="lead">No Piloto Fundador, o escritório traz os alvarás de um mês. O Raio-X roda junto com vocês, e as três perguntas da dor são medidas antes e depois.</p>
+    </div>
+    <div class="steps steps-3">
+      <div class="step reveal"><b class="n">1</b><h3>Vocês trazem um mês</h3><p>Alvarás, RPVs ou precatórios reais do escritório, e o fluxo de como o financeiro trabalha hoje.</p></div>
+      <div class="step reveal"><b class="n">2</b><h3>Medimos juntos</h3><p>Os três números da dor, antes e depois, com os próprios dados do escritório.</p></div>
+      <div class="step reveal"><b class="n">3</b><h3>O preço já vem escrito</h3><p>O termo do piloto traz a tabela de assinatura que vale depois: a mesma desta página. As condições do piloto em si (se é pago, simbólico ou abatível) são combinadas na conversa.</p></div>
+    </div>
+    <div class="note reveal mt">
+      <p>O Split Jurídico está em desenvolvimento. O piloto é a forma de provar o produto com números reais, sem promessa antecipada.</p>
+    </div>
+  </div>
+</section>
+
+<section id="seguranca" class="dark scene" aria-labelledby="t-seg">
+  <img class="scene-layer scene-balanca" data-depth="0.12" src="img/balanca.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Segurança e LGPD</span>
+      <h2 id="t-seg">A IA propõe. A pessoa decide. O dinheiro não passa pelo Split.</h2>
+      <p class="lead">O Split não movimenta a conta do escritório: o repasse é executado por vocês no banco. Dentro do sistema, cada passo deixa rastro.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card reveal">
+        <h3>O que já está no desenho do produto</h3>
+        <ul class="list">
+          <li>Toda proposta de repasse passa por aprovação humana.</li>
+          <li>Quem editou uma proposta não é quem a aprova.</li>
+          <li>Autenticação em dois fatores (MFA) para aprovar.</li>
+          <li>Papéis separados: administrador, financeiro, jurídico e auditor.</li>
+          <li>Dados de cada escritório separados dos de outros escritórios.</li>
+          <li>Cada leitura da IA traz o trecho e a página de origem.</li>
+          <li>Hospedagem prevista na região de São Paulo.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>Regras que travam o erro</h3>
+        <ul class="list">
+          <li>Leitura do documento com menos de 95% de confiança vai para revisão humana.</li>
+          <li>Crédito menor do que o lido nos autos nunca é “correção”: é divergência e bloqueia.</li>
+          <li>Contrato sem cláusula de retenção bloqueia o cálculo.</li>
+          <li>A prestação de contas só sai com todos os repasses confirmados.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="reveal mt">Pontos que ainda estamos fechando e que serão tratados antes do piloto: contrato de tratamento de dados e prazo de guarda, relatório de impacto (RIPD), e a contratação do provedor de IA sem retenção de dados. Os pontos de LGPD e das regras da OAB estão em validação jurídica. Este site não é parecer jurídico.</p>
+  </div>
+</section>
+
+<section id="preco" aria-labelledby="t-preco">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Preço</span>
+      <h2 id="t-preco">Um valor único, sem cobrança por porcentagem.</h2>
+      <p class="lead">O escritório vê uma só marca, o Split Jurídico, e paga um valor único. Você paga pelo número de usuários. Usuário é cada pessoa com login ativo no mês, como o sócio que aprova, o financeiro e a controladoria.</p>
+    </div>
+    <div class="price-wrap">
+      <div class="price reveal">
+        <div class="big">R$ 1.800<small> / mês</small></div>
+        <p><strong>Até 20 usuários.</strong></p>
+        <ul class="list">
+          <li>De 21 a 60 usuários: R$ 1.800 mais <strong>R$ 60 por usuário</strong> acima de 20.</li>
+          <li>Acima de 60 usuários: orçamento sob consulta.</li>
+          <li>Sem cobrança sobre honorários ou valores repassados.</li>
+        </ul>
+        <p>As condições do piloto são combinadas na conversa.</p>
+      </div>
+      <div class="reveal">
+        <div class="table-scroll" tabindex="0" aria-label="Tabela de preço por número de usuários">
+          <table>
+            <thead><tr><th>Usuários</th><th>Conta</th><th>Por mês</th></tr></thead>
+            <tbody>
+              <tr><td>20</td><td>valor base</td><td><strong>R$ 1.800</strong></td></tr>
+              <tr><td>30</td><td>1.800 + 10 × 60</td><td><strong>R$ 2.400</strong></td></tr>
+              <tr><td>60</td><td>1.800 + 40 × 60</td><td><strong>R$ 4.200</strong></td></tr>
+              <tr><td>Mais de 60</td><td>sob consulta</td><td>orçamento</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calc">
+          <label for="usuarios">Quantos usuários o seu escritório teria?</label>
+          <input id="usuarios" type="number" min="1" max="500" value="25" inputmode="numeric">
+          <output id="resultado" for="usuarios" aria-live="polite">R$ 2.100 por mês</output>
+          <small>Simulação com a tabela acima. A proposta final é feita na conversa.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas" class="alt" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="center reveal"><span class="eyebrow">Dúvidas</span><h2 id="t-faq">Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary><h3>O Split mexe no dinheiro do escritório?</h3></summary><p>Não. O Split calcula, propõe e registra. O repasse é feito por vocês no banco, e o comprovante é anexado ao sistema.</p></details>
+      <details class="reveal"><summary><h3>A IA decide o valor do repasse?</h3></summary><p>Não. A IA lê documentos e sugere. O cálculo segue as cláusulas do contrato, e uma pessoa aprova cada proposta.</p></details>
+      <details class="reveal"><summary><h3>O Split já está funcionando?</h3></summary><p>Está em desenvolvimento, com protótipo de dados fictícios. Estamos conversando com escritórios para o Piloto Fundador.</p></details>
+      <details class="reveal"><summary><h3>Para quais áreas ele serve?</h3></summary><p>O piloto começa por cível e trabalhista. Outras áreas entram conforme o piloto mostrar o que funciona.</p></details>
+      <details class="reveal"><summary><h3>Preciso trocar o meu sistema jurídico?</h3></summary><p>Não. O Split trabalha ao lado do sistema que o escritório já usa.</p></details>
+      <details class="reveal"><summary><h3>Vocês vão me procurar pelo WhatsApp?</h3></summary><p>Não, a menos que o escritório autorize. O WhatsApp só entra depois de uma autorização registrada, com modelos aprovados e uma pessoa enviando. O e-mail é o canal padrão. Escritório encontrado só pelas publicações oficiais não recebe WhatsApp como primeiro contato.</p></details>
+      <details class="reveal"><summary><h3>O que é o Raio-X?</h3></summary><p>É uma simulação: o escritório leva um caso ou a planilha de um mês e vê o repasse e os alertas. O cálculo roda no próprio navegador, e nenhum dado sai do computador do escritório. Está sendo preparado para este site; no piloto, rodamos juntos.</p></details>
+      <details class="reveal"><summary><h3>O Split dá parecer jurídico?</h3></summary><p>Não. O Split não presta serviços advocatícios. Ele organiza o cálculo e a prestação de contas do escritório, que continua responsável pelas decisões.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="cta" aria-labelledby="t-cta">
+  <div class="wrap">
+    <h2 id="t-cta">Vamos conversar sobre o piloto?</h2>
+    <p>Se o seu escritório recebe alvará, RPV ou precatório com frequência, fale com Sebastião Nogueira. Mostramos o protótipo, ouvimos o seu fluxo e conversamos sobre o Piloto Fundador.</p>
+    <div class="ctas" style="justify-content:center">
+      <a class="btn btn-primary" href="mailto:sebastiaong@hotmail.com?subject=Split%20Jur%C3%ADdico%20%E2%80%94%20quero%20conversar&amp;body=Ol%C3%A1%2C%20tenho%20interesse%20no%20Split%20Jur%C3%ADdico.%0A%0ANome%3A%0AEscrit%C3%B3rio%3A%0ATelefone%3A">Escrever para Sebastião</a>
+      <a class="btn btn-ghost" href="https://direito-facil-legal-guide.lovable.app/" target="_blank" rel="noopener">Ver o protótipo <span class="sr">(abre em nova janela)</span>↗</a>
+    </div>
+    <p class="contact-line">Contato: <a href="mailto:sebastiaong@hotmail.com">sebastiaong@hotmail.com</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Split Jurídico</span>
+    <span><a href="mailto:sebastiaong@hotmail.com">sebastiaong@hotmail.com</a></span>
+    <span class="legal">O Split Jurídico é software de gestão de repasses e prestação de contas e não presta serviços advocatícios. Produto em desenvolvimento; exemplos e protótipo usam dados fictícios.</span>
+    <span class="tec"><a href="https://ares.seabrasil.com.br/" target="_blank" rel="noopener">tecnologia ARES <span class="sr">(abre em nova janela)</span></a></span>
+  </div>
+</footer>
+<noscript><style>@media (max-width:1100px){.menu-btn{display:none !important}.nav{display:flex !important;position:static !important;box-shadow:none}}</style></noscript>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!("IntersectionObserver" in window)) document.documentElement.classList.remove("js");
+  var btn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("menu");
+  function closeMenu() {
+    if (!nav || !btn) return;
+    nav.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Abrir menu");
+  }
+  if (btn && nav) {
+    btn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+  }
+  if (document.documentElement.classList.contains("js")) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  }
+  var layers = document.querySelectorAll("[data-depth]");
+  function applyParallax() {
+    if (reduce.matches) {
+      for (var i = 0; i < layers.length; i++) layers[i].style.transform = "";
+      return;
+    }
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    for (var j = 0; j < layers.length; j++) {
+      var el = layers[j];
+      var depth = parseFloat(el.getAttribute("data-depth")) || 0;
+      var scene = el.closest(".scene");
+      var shift = scene ? scene.getBoundingClientRect().top * depth : Math.max(-48, Math.min(48, y * depth));
+      el.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+    }
+  }
+  var sections = document.querySelectorAll("main section[id]");
+  var links = document.querySelectorAll('#menu a[href^="#"]');
+  function updateCurrent() {
+    var mark = (window.scrollY || 0) + 96;
+    var id = "";
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= mark) id = sections[i].id;
+    }
+    for (var j = 0; j < links.length; j++) {
+      if (links[j].getAttribute("href") === "#" + id) links[j].setAttribute("aria-current", "true");
+      else links[j].removeAttribute("aria-current");
+    }
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      if (!reduce.matches) applyParallax();
+      updateCurrent();
+      ticking = false;
+    });
+  }
+  applyParallax();
+  updateCurrent();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  if (reduce.addEventListener) {
+    reduce.addEventListener("change", function () {
+      applyParallax();
+    });
+  }
+  var inp = document.getElementById("usuarios");
+  var out = document.getElementById("resultado");
+  function brl(v) { return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 0 }); }
+  function calc() {
+    var n = parseInt(inp.value, 10);
+    if (!n || n < 1) { out.textContent = "Digite o número de usuários."; return; }
+    if (n <= 20) out.textContent = brl(1800) + " por mês";
+    else if (n <= 60) out.textContent = brl(1800 + (n - 20) * 60) + " por mês";
+    else out.textContent = "Acima de 60 usuários: orçamento sob consulta.";
+  }
+  if (inp && out) { inp.addEventListener("input", calc); calc(); }
+})();
+</script>
+</body>
+</html>
